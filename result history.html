@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Results History | CertifyPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#00174b",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "tertiary": "#000000",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eceef0",
+                    "secondary-container": "#316bf3",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "inverse-primary": "#bec6e0",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "secondary": "#0051d5",
+                    "on-secondary-fixed-variant": "#003ea8",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-primary-fixed": "#131b2e",
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "primary": "#000000",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#0b1c30",
+                    "inverse-surface": "#2d3133",
+                    "error": "#ba1a1a",
+                    "primary-container": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary-container": "#75859d",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-tint": "#565e74",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e6e8ea",
+                    "on-primary-container": "#7c839b",
+                    "secondary-fixed": "#dbe1ff",
+                    "on-background": "#191c1e",
+                    "on-secondary-container": "#fefcff",
+                    "outline": "#76777d",
+                    "surface": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c6c6cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "code-mono": ["monospace"],
+                    "headline-xl": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: theme('colors.secondary-fixed');
+            color: theme('colors.on-secondary-fixed');
+            font-weight: 600;
+            border-radius: theme('borderRadius.lg');
+        }
+        .nav-item-hover:hover {
+            background-color: theme('colors.surface-container-high');
+        }
+        .chart-container {
+            height: 240px;
+            width: 100%;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.1;
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="bg-surface">
+<!-- Watermark -->
+<div class="watermark text-primary">CertifyPro</div>
+<!-- TopNavBar -->
+<header class="w-full h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant flex justify-between items-center px-margin-desktop max-w-container-max mx-auto fixed top-0 left-0 right-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-headline-lg font-headline-lg font-bold text-primary">CertifyPro</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-4 py-2 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md ml-2 w-64" placeholder="Search exams..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors p-2">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors p-2">help</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors p-2">account_circle</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container border-r border-outline-variant py-6 px-4 flex flex-col gap-2 pt-20">
+<div class="mb-6 px-2">
+<h2 class="text-headline-sm font-headline-sm font-semibold text-on-surface">Exam Portal</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">Results History</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="{{DATA:SCREEN:SCREEN_24}}">
+<span class="material-symbols-outlined">dashboard</span>
+                Practice Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+                MS Office
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">language</span>
+                Internet Fundamentals
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+                Cybersecurity
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 sidebar-active transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Data Science
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-label-md font-label-md text-on-surface-variant nav-item-hover rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-margin-desktop min-h-screen max-w-[1200px]">
+<!-- Header -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<h1 class="text-headline-xl font-headline-xl text-on-surface">Results History</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-1">Track your performance and progress over time.</p>
+</div>
+<a class="flex items-center gap-2 text-secondary font-semibold hover:underline" href="{{DATA:SCREEN:SCREEN_24}}">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                Back to Dashboard
+            </a>
+</header>
+<!-- Summary Cards Bento Layout -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between h-32">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Total Tests</span>
+<span class="text-headline-lg font-headline-lg font-bold text-primary">24</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between h-32">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Avg. Accuracy</span>
+<span class="text-headline-lg font-headline-lg font-bold text-secondary">88.4%</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between h-32">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Total Attempted</span>
+<span class="text-headline-lg font-headline-lg font-bold text-primary">4,250</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg flex flex-col justify-between h-32">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Best Category</span>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-lg font-headline-lg font-bold text-primary">MS Office</span>
+<span class="text-body-sm font-body-sm text-on-tertiary-container">(94%)</span>
+</div>
+</div>
+</section>
+<!-- Performance Trend Chart -->
+<section class="bg-surface-container-lowest border border-outline-variant p-8 rounded-lg mb-10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Accuracy Over Time (Last 10 Sessions)</h3>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span class="w-3 h-3 rounded-full bg-secondary"></span> Performance
+                </div>
+</div>
+<div class="chart-container flex items-end justify-between gap-2 px-4 pb-4">
+<!-- Mock Chart -->
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 70%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 10</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 65%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 12</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 80%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 14</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 75%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 15</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 88%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 18</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 50%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 21</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 73%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 23</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 100%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 24</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-fixed hover:bg-secondary transition-all rounded-t" style="height: 88%"></div>
+<span class="text-[10px] mt-2 text-on-surface-variant opacity-0 group-hover:opacity-100">Oct 25</span>
+</div>
+<div class="flex flex-col items-center flex-1 group">
+<div class="w-full bg-secondary-container rounded-t" style="height: 92%"></div>
+<span class="text-[10px] mt-2 text-on-surface font-bold">Latest</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4 flex justify-between">
+<span class="text-body-sm text-on-surface-variant">Baseline Competency: 75%</span>
+<span class="text-body-sm text-on-surface-variant">Growth: +14% (MoM)</span>
+</div>
+</section>
+<!-- Filters Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant px-6 py-4 rounded-t-lg flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<select class="appearance-none bg-surface-container border border-outline-variant px-4 py-2 pr-10 rounded-lg text-label-md font-label-md focus:ring-2 focus:ring-secondary focus:border-secondary transition-all cursor-pointer">
+<option>All Categories</option>
+<option>MS Office</option>
+<option>Networking</option>
+<option>Internet</option>
+<option>Cybersecurity</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+</div>
+<div class="flex items-center bg-surface-container border border-outline-variant px-4 py-2 rounded-lg text-label-md font-label-md">
+<span class="material-symbols-outlined text-[18px] mr-2 text-on-surface-variant">calendar_today</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 w-32 cursor-pointer" readonly="" type="text" value="Last 30 Days"/>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-secondary text-on-secondary px-6 py-2 rounded-lg font-semibold hover:bg-secondary-fixed-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                Export Report
+            </button>
+</div>
+<!-- Detailed History Table -->
+<div class="bg-surface-container-lowest border-x border-b border-outline-variant rounded-b-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Date</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Category</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Questions</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Score</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Accuracy</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Time Taken</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold">Status</th>
+<th class="px-6 py-4 text-label-md font-label-md text-on-surface-variant font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">Oct 25, 2023</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-medium text-on-surface">Mix Questions (1,112 Qs)</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">1112</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">985/1112</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-semibold text-on-surface">88%</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">14:20</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-full text-[12px] font-bold uppercase tracking-tighter">PASSED</span>
+</td>
+<td class="px-6 py-5 text-right">
+<a class="text-secondary font-semibold text-body-sm hover:underline decoration-2 underline-offset-4" href="{{DATA:SCREEN:SCREEN_10}}">Review</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">Oct 24, 2023</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-medium text-on-surface">MS Office</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">30/30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-semibold text-secondary">100%</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">05:12</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary text-on-primary rounded-full text-[12px] font-bold uppercase tracking-tighter">EXCELLENT</span>
+</td>
+<td class="px-6 py-5 text-right">
+<a class="text-secondary font-semibold text-body-sm hover:underline decoration-2 underline-offset-4" href="{{DATA:SCREEN:SCREEN_10}}">Review</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">Oct 23, 2023</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-medium text-on-surface">Networking</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">22/30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-semibold text-on-surface">73%</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">08:45</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed rounded-full text-[12px] font-bold uppercase tracking-tighter">PASSED</span>
+</td>
+<td class="px-6 py-5 text-right">
+<a class="text-secondary font-semibold text-body-sm hover:underline decoration-2 underline-offset-4" href="{{DATA:SCREEN:SCREEN_10}}">Review</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">Oct 21, 2023</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-medium text-on-surface">Internet</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface">15/30</td>
+<td class="px-6 py-5 text-body-sm font-body-sm font-semibold text-error">50%</td>
+<td class="px-6 py-5 text-body-sm font-body-sm text-on-surface-variant">10:00</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-[12px] font-bold uppercase tracking-tighter">FAILED</span>
+</td>
+<td class="px-6 py-5 text-right">
+<a class="text-secondary font-semibold text-body-sm hover:underline decoration-2 underline-offset-4" href="{{DATA:SCREEN:SCREEN_10}}">Review</a>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-lowest">
+<span class="text-label-md font-label-md text-on-surface-variant">Showing 1 to 4 of 24 tests</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-secondary text-on-secondary">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for chart highlights
+        const chartBars = document.querySelectorAll('.chart-container div.bg-secondary-fixed');
+        chartBars.forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.add('shadow-lg');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.remove('shadow-lg');
+            });
+        });
+    </script>
+</body></html>

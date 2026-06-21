@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review Mistakes - Naveen Panchal Test Series</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#eff1f3",
+                      "primary": "#000000",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "on-primary-container": "#7c839b",
+                      "surface": "#f7f9fb",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#565e74",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#bec6e0",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#45464d",
+                      "surface-container-high": "#e6e8ea",
+                      "error": "#ba1a1a",
+                      "on-surface": "#191c1e",
+                      "surface-variant": "#e0e3e5",
+                      "surface-dim": "#d8dadc",
+                      "secondary-container": "#316bf3",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-secondary-fixed": "#00174b",
+                      "inverse-surface": "#2d3133",
+                      "primary-container": "#131b2e",
+                      "on-background": "#191c1e",
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface-container": "#eceef0",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-container": "#fefcff",
+                      "tertiary": "#000000",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#0051d5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1200px",
+                      "base": "8px",
+                      "margin-desktop": "40px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "code-mono": ["monospace"],
+                      "body-lg": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "code-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .mistake-card {
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s ease;
+        }
+        .mistake-card:hover {
+            border-color: #316bf3;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 10px;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 100;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: #45464d;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="watermark">Navii@157</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
+<a class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed cursor-pointer" href="SCREEN_24">
+            Naveen Panchal Test Series
+        </a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80" href="SCREEN_24">Practice</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Mock Test</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80" href="#">Typing</a>
+<a class="font-headline-sm text-headline-sm text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 cursor-pointer active:opacity-80" href="SCREEN_19">Results</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">schedule</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">calendar_today</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="Student Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaef7QASof_B73Y0aKyqn__iIhb2q6U-HHBmMEQQFhqH8nag0BEPMS7nNNVyZ-LIyUJyDVzyrrwn0qdcdDD9zvyzFQke8JA-1ZGM5RZbyrOpkU1xfwh3yHz4HUI3J3C2fPyl-0SjB4Jw5iIr2TOPh0ZLyZ-Ztd48yZYXA-Eq6pZA6XLw1ax5TnrGZnSCBfT7-q6QriFaRyqCsM5OcMMJzsyMOUwp2r9wzWuW95CqmIzqsbiDAhPT4YzapTO2TrbwXw7YmE4IjKZaA"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-16 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline py-6 overflow-y-auto custom-scrollbar">
+<div class="px-6 mb-6">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-primary-fixed">Test Categories</h2>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Select a topic to begin</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">desktop_windows</span>
+<span class="font-label-md text-label-md">MS Office</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Word/Excel</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">language</span>
+<span class="font-label-md text-label-md">Internet</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Windows</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md text-label-md">Networking</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">code</span>
+<span class="font-label-md text-label-md">HTML</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-label-md text-label-md">Computer Fundamentals</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary font-semibold rounded-lg transition-all">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md text-label-md">Mix Questions</span>
+</div>
+</nav>
+<div class="mt-auto px-3 pt-6 border-t border-outline-variant space-y-1">
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-6 md:p-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header & Summary Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-8">
+<div class="lg:col-span-2 flex flex-col justify-center">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">Review Mistakes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Mix Questions - Oct 21, 2023</p>
+<div class="flex flex-wrap gap-4 mt-6">
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                            Retake Test
+                        </button>
+<a class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-6 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container transition-colors" href="SCREEN_19">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                            Back to Results
+                        </a>
+</div>
+</div>
+<div class="bg-surface-container-highest p-6 rounded-xl flex flex-col justify-between border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-label-md font-label-md uppercase tracking-wider text-on-surface-variant opacity-70">Performance Summary</h3>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="text-[48px] font-bold text-primary">15</span>
+<span class="text-headline-md text-on-surface-variant">/ 30</span>
+</div>
+<div class="mt-2 flex items-center gap-2">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-label-md font-bold">50% Accuracy</span>
+<span class="text-body-sm text-on-surface-variant">Rank #42</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">analytics</span>
+</div>
+</div>
+</div>
+<!-- Filters & Controls -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 sticky top-[64px] bg-surface py-4 z-40">
+<div class="flex p-1 bg-surface-container-high rounded-full w-full md:w-auto">
+<button class="flex-1 md:flex-none px-6 py-1.5 rounded-full bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md">All Mistakes (15)</button>
+<button class="flex-1 md:flex-none px-6 py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-lowest/50 transition-all">Networking</button>
+<button class="flex-1 md:flex-none px-6 py-1.5 rounded-full text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-lowest/50 transition-all">MS Office</button>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="text-label-md font-label-md">Sort by:</span>
+<select class="bg-transparent border-none focus:ring-0 font-label-md text-label-md text-primary cursor-pointer">
+<option>Test Sequence</option>
+<option>Topic</option>
+<option>Difficulty</option>
+</select>
+</div>
+</div>
+<!-- Mistake List -->
+<div class="space-y-6">
+<!-- Question 1 -->
+<div class="mistake-card bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-body-sm">04</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold tracking-wider uppercase">Networking</span>
+</div>
+<button class="text-secondary hover:underline font-label-md text-label-md">Study this Category</button>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6 leading-relaxed">
+                        What is the primary function of a Router in a computer network?
+                    </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<!-- User's Answer -->
+<div class="relative p-4 rounded-lg bg-error-container/20 border border-error/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-error uppercase">Your Answer</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">To connect a computer to a printer wirelessly.</p>
+</div>
+<!-- Correct Answer -->
+<div class="relative p-4 rounded-lg bg-secondary-container/10 border border-secondary/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-secondary uppercase">Correct Answer</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">To forward data packets between computer networks.</p>
+</div>
+</div>
+<!-- Explanation -->
+<div class="p-6 rounded-lg bg-surface-container-low border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-2 text-secondary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Knowledge Note</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed italic">
+                            Routers operate at the Layer 3 (Network Layer) of the OSI model. Their primary purpose is to determine the best path for data to travel across interconnected networks using IP addresses. Unlike switches that connect devices within a single network, routers bridge multiple networks together.
+                        </p>
+</div>
+</div>
+<!-- Question 2 -->
+<div class="mistake-card bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-body-sm">09</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold tracking-wider uppercase">MS Office</span>
+</div>
+<button class="text-secondary hover:underline font-label-md text-label-md">Study this Category</button>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6 leading-relaxed">
+                        In Microsoft Excel, which shortcut key is used to absolute a cell reference in a formula?
+                    </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<!-- User's Answer -->
+<div class="relative p-4 rounded-lg bg-error-container/20 border border-error/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-error uppercase">Your Answer</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">F2 Key</p>
+</div>
+<!-- Correct Answer -->
+<div class="relative p-4 rounded-lg bg-secondary-container/10 border border-secondary/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-secondary uppercase">Correct Answer</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">F4 Key</p>
+</div>
+</div>
+<!-- Explanation -->
+<div class="p-6 rounded-lg bg-surface-container-low border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-2 text-secondary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Knowledge Note</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed italic">
+                            Pressing F4 while a cell reference is selected in the formula bar cycles through absolute (e.g., $A$1), mixed (e.g., A$1 or $A1), and relative references (e.g., A1). This is a vital time-saving shortcut for building scalable financial models and tables.
+                        </p>
+</div>
+</div>
+<!-- Question 3 -->
+<div class="mistake-card bg-surface-container-lowest p-8 rounded-xl opacity-80 transition-all hover:opacity-100 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-body-sm">14</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[12px] font-semibold tracking-wider uppercase">Internet</span>
+</div>
+<button class="text-secondary hover:underline font-label-md text-label-md">Study this Category</button>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6 leading-relaxed">
+                        What does 'HTTPS' stand for?
+                    </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+<div class="relative p-4 rounded-lg bg-error-container/20 border border-error/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-error uppercase">Your Answer</span>
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">Hyper Text Transfer Protocol Static</p>
+</div>
+<div class="relative p-4 rounded-lg bg-secondary-container/10 border border-secondary/20 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-semibold text-secondary uppercase">Correct Answer</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-body-md font-medium text-on-surface">Hyper Text Transfer Protocol Secure</p>
+</div>
+</div>
+<div class="p-6 rounded-lg bg-surface-container-low border-l-4 border-secondary">
+<div class="flex items-center gap-2 mb-2 text-secondary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-tight">Knowledge Note</span>
+</div>
+<p class="text-body-md text-on-surface-variant leading-relaxed italic">
+                            The 'S' in HTTPS indicates that the session is encrypted using SSL/TLS (Secure Sockets Layer/Transport Layer Security). This ensures that data exchanged between the browser and server remains private and secure from tampering or eavesdropping.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Footer Navigation -->
+<div class="mt-12 py-8 border-t border-outline-variant flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="text-center md:text-left">
+<p class="font-headline-sm text-headline-sm text-primary">Ready to try again?</p>
+<p class="text-body-sm text-on-surface-variant">Your current mastery level for 'Mix Questions' is 50%.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-bold text-label-md flex items-center gap-2 shadow-lg hover:bg-opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">restart_alt</span>
+                        Restart Full Test
+                    </button>
+<button class="bg-surface-container-highest text-primary px-8 py-3 rounded-lg font-bold text-label-md flex items-center gap-2 border border-outline-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">school</span>
+                        Study Mode
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant px-6 py-2 flex justify-between items-center z-50">
+<a class="flex flex-col items-center text-on-surface-variant" href="SCREEN_24">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="SCREEN_24">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-label-md">Practice</span>
+</a>
+<a class="flex flex-col items-center text-secondary" href="SCREEN_19">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+<span class="text-[10px] font-label-md">Results</span>
+</a>
+<div class="flex flex-col items-center text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-md">Profile</span>
+</div>
+</nav>
+<script>
+    // Micro-interactions for mistake cards
+    document.querySelectorAll('.mistake-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-2px)';
+            card.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+            card.style.boxShadow = 'none';
+        });
+    });
+
+    // Filter button toggle logic
+    const filterButtons = document.querySelectorAll('.flex.p-1.bg-surface-container-high button');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => {
+                b.classList.remove('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.add('bg-surface-container-lowest', 'shadow-sm', 'text-primary');
+            btn.classList.remove('text-on-surface-variant');
+        });
+    });
+</script>
+</body></html>

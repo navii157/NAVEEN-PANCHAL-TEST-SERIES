@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Testing Dashboard - 1,000+ Questions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timer-mono { font-family: 'monospace'; }
+        .progress-bar-transition { transition: width 0.5s ease-in-out; }
+        
+        .watermark-container {
+            position: relative;
+        }
+        .watermark-container::before {
+            content: "Navii@157";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#bec6e0",
+                      "surface": "#f7f9fb",
+                      "tertiary": "#000000",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "secondary-fixed": "#dbe1ff",
+                      "error": "#ba1a1a",
+                      "outline": "#76777d",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-bright": "#f7f9fb",
+                      "secondary": "#0051d5",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "surface-dim": "#d8dadc",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "primary-container": "#131b2e",
+                      "on-secondary-container": "#fefcff",
+                      "outline-variant": "#c6c6cd",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container": "#eceef0",
+                      "background": "#f7f9fb",
+                      "secondary-container": "#316bf3",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "primary": "#000000",
+                      "inverse-surface": "#2d3133",
+                      "on-surface-variant": "#45464d",
+                      "on-surface": "#191c1e",
+                      "on-background": "#191c1e",
+                      // Category Specific Colors
+                      "cat-office": "#4338ca",
+                      "cat-internet": "#0891b2",
+                      "cat-networking": "#7c3aed",
+                      "cat-html": "#ea580c",
+                      "cat-fundamentals": "#059669",
+                      "cat-programming": "#be185d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "container-max": "1200px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "code-mono": ["monospace"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "code-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface watermark-container">
+<!-- Global Progress Bar -->
+<div class="fixed top-0 left-0 w-full h-1 bg-surface-container-high z-[60]">
+<div class="h-full bg-secondary progress-bar-transition" id="global-progress" style="width: 35%;"></div>
+</div>
+<!-- Top Navigation Bar -->
+<header class="bg-surface border-b border-outline-variant fixed top-0 w-full z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">Naveen Panchal Test Series</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-headline-sm text-headline-sm text-secondary border-b-2 border-secondary pb-1" href="#">Practice</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Mock Test</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Typing</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-secondary transition-colors" href="SCREEN_19">Results</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<span class="font-code-mono text-label-md timer-mono" id="timer">15:00</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">calendar_today</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a student in business casual attire, set against a clean, minimalist gray background. The lighting is soft and even, highlighting the individual's focus and readiness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT2n-C3xvKAMLikHYptx8SXiTo0yTIk6M8Yp-u5cqiSKnQ3Rk8VKvG5KWFIG2__bl78UKUSnJwF_RJVV51M0FSWTuJ6tDzSWn3FWvEFIkgJBwmSfYCjkGYpEvA9FK3POux66-CV-bqTmF_uYLkwPRIWelIvB9IA3w-kYwtBlLCFtKR6LrmmDFfdBzhjykzXlsOTjjyA1J7nhU3j79QU071MDrIR83_t_Joa8sabx94rOuh42geZ6xIwBiznZ-xcp8NZNuCO8Dpguk"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-16 bg-surface-container-low border-r border-outline-variant hidden md:flex flex-col py-6 overflow-y-auto z-40">
+<div class="px-6 mb-6">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Test Categories</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select a topic to begin</p>
+</div>
+<nav class="flex-1 space-y-1 px-4">
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-office/10 hover:text-cat-office transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">desktop_windows</span>
+<span class="font-label-md text-label-md">MS Office</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-office/10 hover:text-cat-office transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">description</span>
+<span class="font-label-md text-label-md">Word/Excel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-internet/10 hover:text-cat-internet transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">language</span>
+<span class="font-label-md text-label-md">Internet</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-fundamentals/10 hover:text-cat-fundamentals transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">grid_view</span>
+<span class="font-label-md text-label-md">Windows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-networking/10 hover:text-cat-networking transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">hub</span>
+<span class="font-label-md text-label-md">Networking</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-cat-html bg-cat-html/10 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">code</span>
+<span class="font-label-md text-label-md">HTML</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-cat-fundamentals/10 hover:text-cat-fundamentals transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">memory</span>
+<span class="font-label-md text-label-md">Computer Fundamentals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer bg-secondary-container text-on-secondary-container font-semibold rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md text-label-md">Mix Questions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">bookmark</span>
+<span class="font-label-md text-label-md">Bookmarked</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-6 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 cursor-pointer text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 px-margin-mobile md:px-margin-desktop py-base max-w-container-max mx-auto relative z-10">
+<!-- Hero Stats Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-gutter pt-8">
+<div class="lg:col-span-2 p-8 bg-surface-container-lowest border border-outline-variant rounded-xl relative overflow-hidden group shadow-sm border-l-4 border-l-secondary">
+<div class="relative z-10">
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-label-md font-label-md mb-4 inline-block border border-secondary/20">System Status: Active</span>
+<h1 class="font-headline-xl text-headline-xl mb-4">Master Your Exam with 1,100+ Precision-Engineered Questions</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-6">
+                            Access our comprehensive repository covering Advanced Networking, Programming Basics, OS Internals, and Deep MS Office modules. The <span class="font-semibold text-primary">Mix Questions</span> engine pulls dynamically from the entire 886-question pool for a realistic exam experience.
+                        </p>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-lg font-headline-sm hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0">Start Mix Practice</button>
+</div>
+<div class="absolute right-0 bottom-0 opacity-5 pointer-events-none transform translate-x-10 translate-y-10 group-hover:scale-105 transition-transform duration-700">
+<span class="material-symbols-outlined" style="font-size: 240px;">analytics</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant flex flex-col shadow-sm mb-gutter border-t-4 border-t-amber-500">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1">local_fire_department</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider text-xs font-bold">7-Day Streak</h4>
+</div>
+<span class="text-amber-600 font-black text-lg">5</span>
+</div>
+<div class="flex justify-between items-center mb-6">
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">M</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">T</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">W</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">T</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">F</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full border-2 border-amber-500 flex items-center justify-center bg-amber-50">
+<div class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></div>
+</div>
+<span class="text-[10px] font-bold text-amber-600">S</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">S</span>
+</div>
+</div>
+<div class="bg-amber-50 p-3 rounded-lg border border-amber-100">
+<p class="text-xs text-amber-800 font-medium text-center">Keep it up! 2 more days to hit your weekly goal.</p>
+</div>
+</div><div class="bg-white p-6 rounded-xl border border-outline-variant flex flex-col shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wider text-xs font-bold">Top Performers</h4>
+<span class="material-symbols-outlined text-secondary text-sm">leaderboard</span>
+</div>
+<div class="space-y-4 flex-1">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-secondary/5 border border-secondary/10">
+<span class="font-bold text-secondary w-4">1</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user"/>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-bold">Rahul Sharma</p>
+<p class="text-[10px] text-on-surface-variant">982 Correct</p>
+</div>
+<span class="material-symbols-outlined text-amber-500 text-sm">workspace_premium</span>
+</div>
+<div class="flex items-center gap-3 p-2">
+<span class="font-bold text-on-surface-variant w-4">2</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user"/>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-medium">Priya Singh</p>
+<p class="text-[10px] text-on-surface-variant">945 Correct</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2">
+<span class="font-bold text-on-surface-variant w-4">3</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/a/default-user"/>
+</div>
+<div class="flex-1">
+<p class="text-body-sm font-medium">Amit Verma</p>
+<p class="text-[10px] text-on-surface-variant">912 Correct</p>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-outline-variant">
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-on-surface-variant">Your Rank:</span>
+<span class="text-secondary font-black">#142</span>
+</div>
+<button class="text-[10px] font-bold text-secondary hover:underline">View All</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Topic Bento Grid -->
+<h2 class="font-headline-lg text-headline-lg mb-6 flex items-center gap-3">
+<span class="w-1.5 h-6 bg-secondary rounded-full"></span>
+    Explore Deep Modules
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-gutter">
+<div class="p-6 bg-gradient-to-br from-amber-500 to-orange-600 border border-amber-600 rounded-xl shadow-lg hover:shadow-xl transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-20 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white" style="font-size: 120px;">bolt</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Live Now</span>
+<span class="text-white/90 text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span> 04:52 left
+            </span>
+</div>
+<h3 class="font-headline-md text-white mb-1">Daily Blitz Challenge</h3>
+<p class="text-white/90 text-body-sm mb-4">10 Rapid-fire questions to boost your rank.</p>
+<button class="w-full bg-white text-amber-600 py-2 rounded-lg font-bold text-label-md hover:bg-amber-50 transition-colors">Play Now</button>
+</div>
+</div>
+<!-- Advanced Networking -->
+<div class="p-6 bg-white border border-outline-variant rounded-xl hover:shadow-lg hover:border-cat-networking transition-all group cursor-pointer border-t-4 border-t-cat-networking">
+<div class="w-12 h-12 rounded-lg bg-cat-networking/10 flex items-center justify-center mb-4 text-cat-networking group-hover:bg-cat-networking group-hover:text-white transition-all">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface group-hover:text-cat-networking transition-colors">Advanced Networking</h3>
+<p class="text-body-sm text-on-surface-variant mb-4 line-clamp-2">IP, DNS, TCP/IP, Fiber Optics &amp; Layer Protocols.</p>
+<div class="flex justify-between items-center text-label-md">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-xs font-semibold">124 Qs</span>
+<span class="text-cat-networking font-bold flex items-center">Start <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward_ios</span></span>
+</div>
+</div>
+<!-- Deep MS Office -->
+<div class="p-6 bg-white border border-outline-variant rounded-xl hover:shadow-lg hover:border-cat-office transition-all group cursor-pointer border-t-4 border-t-cat-office">
+<div class="w-12 h-12 rounded-lg bg-cat-office/10 flex items-center justify-center mb-4 text-cat-office group-hover:bg-cat-office group-hover:text-white transition-all">
+<span class="material-symbols-outlined">table_chart</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface group-hover:text-cat-office transition-colors">Deep MS Office</h3>
+<p class="text-body-sm text-on-surface-variant mb-4 line-clamp-2">DBMS, RDBMS, Pivot Tables &amp; Master Slides.</p>
+<div class="flex justify-between items-center text-label-md">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-xs font-semibold">156 Qs</span>
+<span class="text-cat-office font-bold flex items-center">Start <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward_ios</span></span>
+</div>
+</div>
+<!-- Programming Basics -->
+<div class="p-6 bg-white border border-outline-variant rounded-xl hover:shadow-lg hover:border-cat-programming transition-all group cursor-pointer border-t-4 border-t-cat-programming">
+<div class="w-12 h-12 rounded-lg bg-cat-programming/10 flex items-center justify-center mb-4 text-cat-programming group-hover:bg-cat-programming group-hover:text-white transition-all">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface group-hover:text-cat-programming transition-colors">Programming Basics</h3>
+<p class="text-body-sm text-on-surface-variant mb-4 line-clamp-2">Variables, Loops, Functions &amp; OOP Concepts.</p>
+<div class="flex justify-between items-center text-label-md">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-xs font-semibold">92 Qs</span>
+<span class="text-cat-programming font-bold flex items-center">Start <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward_ios</span></span>
+</div>
+</div>
+<!-- HTML & Web Design -->
+<div class="p-6 bg-white border border-cat-html rounded-xl shadow-md hover:shadow-xl transition-all group cursor-pointer relative border-t-4 border-t-cat-html">
+<div class="absolute -top-3 -right-2 bg-cat-html text-white text-[10px] px-2 py-1 rounded-full font-bold uppercase shadow-sm">Updated</div>
+<div class="w-12 h-12 rounded-lg bg-cat-html/10 flex items-center justify-center mb-4 text-cat-html group-hover:bg-cat-html group-hover:text-white transition-all">
+<span class="material-symbols-outlined">code</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface group-hover:text-cat-html transition-colors">HTML &amp; Web Design</h3>
+<p class="text-body-sm text-on-surface-variant mb-4 line-clamp-2">Semantic Tags, CSS Flexbox, Grid, and Responsive Layouts.</p>
+<div class="flex justify-between items-center text-label-md">
+<span class="bg-cat-html/10 text-cat-html px-2 py-0.5 rounded text-xs font-bold">170 Qs</span>
+<span class="text-cat-html font-bold flex items-center">Start <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward_ios</span></span>
+</div>
+</div>
+<!-- Bookmarked -->
+<div class="p-6 bg-white border border-outline-variant rounded-xl hover:shadow-lg hover:border-amber-500 transition-all group cursor-pointer border-t-4 border-t-amber-500">
+<div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center mb-4 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-all">
+<span class="material-symbols-outlined">bookmark</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface group-hover:text-amber-600 transition-colors">Bookmarked Questions</h3>
+<p class="text-body-sm text-on-surface-variant mb-4 line-clamp-2">Review your saved questions for targeted revision.</p>
+<div class="flex justify-between items-center text-label-md">
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-xs font-semibold">42 Saved</span>
+<a class="text-amber-600 font-bold flex items-center" href="SCREEN_10">Review <span class="material-symbols-outlined text-[16px] ml-1">arrow_forward_ios</span></a>
+</div>
+</div>
+<!-- Feedback -->
+<div class="p-6 bg-surface-container-low border border-outline-variant border-dashed rounded-xl hover:shadow-md transition-all group cursor-pointer flex flex-col justify-between hover:bg-white hover:border-secondary transition-colors">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-4 text-on-surface-variant group-hover:bg-secondary/10 group-hover:text-secondary transition-all">
+<span class="material-symbols-outlined">rate_review</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-on-surface">Feedback</h3>
+<p class="text-body-sm text-on-surface-variant mb-4">Help us improve your testing experience.</p>
+</div>
+<div class="flex justify-end items-center text-label-md">
+<span class="text-secondary font-bold group-hover:underline">Submit Feedback</span>
+</div>
+</div>
+</div>
+<!-- Progress Tracking Table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden mb-12 shadow-sm border-t-4 border-t-secondary">
+<div class="px-8 py-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+    High-Capacity Progress Tracking
+</h3>
+<button class="bg-secondary/5 text-secondary px-4 py-2 rounded-lg font-label-md flex items-center gap-1 hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Full Report
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md uppercase tracking-wider text-[11px]">
+<th class="px-8 py-4 font-bold">Category</th>
+<th class="px-8 py-4 font-bold">Coverage</th>
+<th class="px-8 py-4 font-bold">Status</th>
+<th class="px-8 py-4 font-bold">Avg. Score</th>
+<th class="px-8 py-4 font-bold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-8 bg-secondary rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-body-md font-bold text-on-surface">Full 1,112-Question Pool (Mix)</span>
+<span class="text-body-sm text-on-surface-variant">Comprehensive Multi-domain</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 22%;"></div>
+</div>
+<span class="text-body-sm font-semibold">195/1112</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest border border-blue-200">In Progress</span>
+</td>
+<td class="px-8 py-5">
+<div class="font-body-md font-bold text-primary">76%</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-secondary font-bold hover:underline">Continue</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-8 bg-cat-office rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-body-md font-bold text-on-surface">DBMS &amp; RDBMS Deep Dive</span>
+<span class="text-body-sm text-on-surface-variant">Validation rules &amp; Relationships</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-green-500 h-full" style="width: 100%;"></div>
+</div>
+<span class="text-body-sm font-semibold">156/156</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest border border-green-200">Completed</span>
+</td>
+<td class="px-8 py-5">
+<div class="font-body-md font-bold text-primary">94%</div>
+</td>
+<td class="px-8 py-5 text-right">
+<a class="text-secondary font-bold hover:underline" href="SCREEN_10">Review</a>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-8 bg-cat-internet rounded-full"></div>
+<div class="flex flex-col">
+<span class="font-body-md font-bold text-on-surface">Internet &amp; Protocols</span>
+<span class="text-body-sm text-on-surface-variant">OSI Model &amp; Layer Mapping</span>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="flex-1 w-24 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 45%;"></div>
+</div>
+<span class="text-body-sm font-semibold">65/144</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest border border-blue-200">In Progress</span>
+</td>
+<td class="px-8 py-5">
+<div class="font-body-md font-bold text-primary">82%</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="text-secondary font-bold hover:underline">Continue</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-low border-t border-outline-variant flex justify-around items-center h-16 px-4 z-50">
+<a class="flex flex-col items-center text-secondary" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-[10px] font-medium">Practice</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant" href="SCREEN_19">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-medium">History</span>
+</a>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-[10px] font-medium">Ranking</span>
+</div>
+<div class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+<script>
+        // Countdown Timer Logic
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+        const timerElement = document.getElementById('timer');
+
+        const updateTimer = () => {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timeLeft > 0) {
+                timeLeft--;
+                if (timeLeft < 60) {
+                    timerElement.classList.add('text-error', 'font-bold');
+                }
+            }
+        };
+
+        setInterval(updateTimer, 1000);
+
+        // Micro-interaction: Update progress bar randomly for demo
+        setTimeout(() => {
+            const el = document.getElementById('global-progress');
+            if(el) el.style.width = '42%';
+        }, 3000);
+    </script>
+</body></html>
